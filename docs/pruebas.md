@@ -11,7 +11,9 @@
 
 La prueba criptográfica usa un autenticador de software dentro de JUnit. **No se ha completado una verificación de huella/rostro con el hardware personal del usuario.** Ese último paso requiere su interacción en Windows Hello. El envío SMTP está simulado en JUnit: se comprueban los enlaces capturados y su consumo, sin enviar correo real a la universidad. La colección se ejecutó con Newman, el runner de colecciones Postman; no se ejecutó desde la interfaz gráfica de Postman.
 
-El timeout de producción se fija en 10 minutos en `application.properties`. `GET /api/auth/ping` devuelve el `maxInactiveInterval` real del contenedor; el contador superior se observó decrementando y reiniciándose con la interacción. La prueba de espera completa de 10 minutos y la comprobación biométrica física siguen formando parte del recorrido manual.
+El timeout de producción se fija en 10 minutos en `application.properties`. `GET /api/auth/ping` devolvió 600 segundos del contenedor real; la cookie fue HttpOnly y el contador superior se observó decrementando y reiniciándose con la interacción. **Se ejecutó la espera completa de 605 segundos sin solicitudes y el servidor rechazó la sesión con HTTP 401.** La comprobación biométrica física sigue pendiente de la interacción personal con Windows Hello.
+
+La API HTTPS de Railway también pasó una verificación con cuenta administradora: cookie Secure/HttpOnly/SameSite=None, origen CORS de Pages, timeout de 600 segundos, invalidación de sesión anterior y CRUD completo con limpieza de los datos temporales.
 
 ## Casos automatizados del backend
 

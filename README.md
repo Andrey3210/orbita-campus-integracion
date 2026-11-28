@@ -90,6 +90,7 @@ Railway puede construir `backend/Dockerfile` usando la raíz de servicio `/backe
 | SMTP_USER / SMTP_PASSWORD | Credenciales SMTP |
 | SMTP_AUTH / SMTP_TLS | `true` según el proveedor |
 | MAIL_FROM | Remitente autorizado |
+| BREVO_API_KEY | Alternativa de correo HTTPS conservada del proyecto base; al configurarla se utiliza Brevo en lugar de SMTP |
 | BOOTSTRAP_ADMIN_EMAIL / BOOTSTRAP_ADMIN_PASSWORD | Cuenta institucional y clave inicial fuerte, solo para aprovisionar la primera administración; retirar después |
 
 No activar `demo` en producción. La aplicación escucha en `PORT` y el chequeo de disponibilidad puede usar `GET /api/auth/csrf`. La sesión está en memoria del servidor: un reinicio cierra las sesiones; para varias réplicas hace falta un almacén compartido de Spring Session o afinidad de sesión. El contador de versión y los bloqueos sí persisten en PostgreSQL.

@@ -24,12 +24,12 @@ import static org.springframework.http.HttpStatus.*;
 @RestController @RequestMapping("/api/auth")
 public class Cuentas {
   private final JdbcTemplate db; private final PasswordEncoder encoder; private final HttpSessionSecurityContextRepository repo;
-  private final JavaMailSender mail; private final String frontend,remitente;
+  private final CorreoCuentas mail; private final String frontend,remitente;
   private final String hashInexistente;
   private final Bloqueos bloqueos;
   private record Intentos(long vence,int total) {}
   private final Map<String,Intentos> intentos=new ConcurrentHashMap<>();
-  public Cuentas(JdbcTemplate db,PasswordEncoder encoder,HttpSessionSecurityContextRepository repo,JavaMailSender mail,Bloqueos bloqueos,@Value("${app.frontend}") String frontend,@Value("${app.mail-from}") String remitente) {
+  public Cuentas(JdbcTemplate db,PasswordEncoder encoder,HttpSessionSecurityContextRepository repo,CorreoCuentas mail,Bloqueos bloqueos,@Value("${app.frontend}") String frontend,@Value("${app.mail-from}") String remitente) {
     this.db=db; this.encoder=encoder; this.repo=repo; this.mail=mail; this.bloqueos=bloqueos; this.frontend=frontend; this.remitente=remitente; hashInexistente=encoder.encode(UUID.randomUUID().toString());
   }
   public record Datos(@NotBlank @Size(max=150) String correo,@NotBlank @Size(max=72) String clave) {}
