@@ -61,6 +61,7 @@ public class Cuentas {
     if(req.getSession(false)!=null) req.changeSessionId();
     var auth=new UsernamePasswordAuthenticationToken(correo,null,List.of(new SimpleGrantedAuthority("ROLE_"+u.get("rol"))));
     auth.setDetails(((Number)u.get("version")).intValue());
+    new org.springframework.security.web.csrf.CsrfAuthenticationStrategy(new org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository()).onAuthentication(auth,req,res);
     var context=SecurityContextHolder.createEmptyContext(); context.setAuthentication(auth); SecurityContextHolder.setContext(context); repo.saveContext(context,req,res);
     return perfil(auth);
   }
@@ -71,7 +72,14 @@ public class Cuentas {
   @PostMapping("/registro") @Transactional public Map<String,String> registrar(@Valid @RequestBody Registro r,HttpServletRequest req) {
     limitar(req); String correo=Validaciones.correo(r.correo()); Validaciones.clave(r.clave(),true);
     if(db.queryForObject("SELECT COUNT(*) FROM usuarios WHERE correo=?",Long.class,correo)>0) return aviso();
-    long estudiante=db.queryForObject("INSERT INTO estudiantes(codigo,nombre,correo,carrera) VALUES (?,?,?,?) RETURNING id",Long.class,r.codigo().trim(),r.nombre().trim(),correo,r.carrera().trim());
+    var fichas=db.queryForList("SELECT id,codigo FROM estudiantes WHERE correo=?",correo);
+    long estudiante;
+    if(fichas.isEmpty()) estudiante=db.queryForObject("INSERT INTO estudiantes(codigo,nombre,correo,carrera) VALUES (?,?,?,?) RETURNING id",Long.class,r.codigo().trim(),r.nombre().trim(),correo,r.carrera().trim());
+    else {
+      var ficha=fichas.get(0);
+      if(!ficha.get("codigo").equals(r.codigo().trim())) throw new ResponseStatusException(CONFLICT,"El código y correo no coinciden con la ficha institucional.");
+      estudiante=((Number)ficha.get("id")).longValue();
+    }
     long id=db.queryForObject("INSERT INTO usuarios(correo,clave,rol,estudiante_id) VALUES (?,?,'ESTUDIANTE',?) RETURNING id",Long.class,correo,encoder.encode(r.clave()),estudiante);
     enviar(id,correo,"verificar"); return aviso();
   }

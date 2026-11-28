@@ -38,7 +38,7 @@ El perfil **demo** escucha por defecto en la interfaz local. Docker lo sobrescri
 | Docente | docente@unmsm.edu.pe | OrbitaDocente2026! |
 | Estudiante | estudiante@unmsm.edu.pe | OrbitaEstudiante2026! |
 
-Estas claves pertenecen a datos de desarrollo; **no activar el perfil demo en una instancia pública**. Crear un estudiante desde administración solo crea su ficha; el registro público crea una ficha nueva y su cuenta verificada por correo. Evita duplicar el mismo correo/código en ambos flujos.
+Estas claves pertenecen a datos de desarrollo; **no activar el perfil demo en una instancia pública**. Crear un estudiante desde administración crea su ficha. El estudiante puede registrar su cuenta con ese mismo correo y código; la cuenta queda vinculada a la ficha y exige verificar el buzón. Si no existe una ficha para ese correo, el registro crea una nueva. El registro no modifica los datos de una ficha existente.
 
 Sin Docker, crea una base vacía y configura antes de arrancar Java:
 
@@ -66,7 +66,9 @@ npm test
 npm run build
 ```
 
-El workflow verifica Java y React con PostgreSQL real y publica Pages después de superar los checks. [Plan y evidencias](docs/pruebas.md), [respuestas de evaluación](docs/evaluacion.md) y [colección Postman](docs/Orbita-Campus.postman_collection.json).
+El workflow verifica Java y React con PostgreSQL real y publica Pages después de superar los checks. [Plan y evidencias](docs/pruebas.md), [respuestas de evaluación](docs/evaluacion.md), [contrato de la API](docs/api.md) y [colección Postman](docs/Orbita-Campus.postman_collection.json).
+
+La colección también se puede ejecutar con `npx newman@6.2.1 run docs/Orbita-Campus.postman_collection.json`. La prueba de espera completa de inactividad se ejecuta con `python docs/verificar_inactividad.py` contra la instalación demo local y tarda algo más de 10 minutos.
 
 ## Publicar frontend y API
 

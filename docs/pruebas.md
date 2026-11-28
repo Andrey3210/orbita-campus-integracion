@@ -2,13 +2,14 @@
 
 ## Verificaciones ejecutadas el 28 de noviembre de 2026
 
-- **Backend:** 10 pruebas JUnit de integración, sin fallos ni errores, utilizando PostgreSQL 18 en una base aislada. Las pruebas reconstruyen sus datos de demostración antes de cada caso.
+- **Backend:** 11 pruebas JUnit de integración, sin fallos ni errores, utilizando PostgreSQL 18 en una base aislada. Las pruebas reconstruyen sus datos de demostración antes de cada caso.
 - **Frontend:** 3 pruebas de validación institucional, normalización del buscador y coordinación de operaciones con reducer; las tres pasaron.
 - **Construcción:** Maven generó el JAR ejecutable y Vite construyó los archivos de producción.
 - **React en Chrome:** inicio administrativo; registro de `Andrés Evidencia`; búsqueda `andres`; cambio de carrera; confirmación y eliminación; comprobación del contador y del resultado vacío; cierre de sesión confirmado. Los datos de esa prueba se retiraron de la base local.
+- **Colección Postman ejecutada con Newman 6.2.1:** 17 solicitudes HTTP (incluida la obtención de CSRF), 12 aserciones, 0 fallos. Incluye GET, alta, edición, eliminación, validación de correo externo y cierre de sesión contra el servidor Java local.
 - **WebAuthn:** una prueba de software genera una clave EC P-256 real, registra una credencial con attestation `none`, firma un desafío de acceso y comprueba la sesión resultante, la invalidación de la anterior, la actualización del contador y el rechazo de la repetición del desafío. Otros casos rechazan respuestas falsas y altas sin sesión.
 
-La prueba criptográfica usa un autenticador de software dentro de JUnit. **No se ha completado una verificación de huella/rostro con el hardware personal del usuario.** Ese último paso requiere su interacción en Windows Hello. El envío SMTP está simulado en JUnit: se comprueban los enlaces capturados y su consumo, sin enviar correo real a la universidad. La colección Postman se incluye para ejecución manual; no se presenta como una ejecución ya realizada en Postman.
+La prueba criptográfica usa un autenticador de software dentro de JUnit. **No se ha completado una verificación de huella/rostro con el hardware personal del usuario.** Ese último paso requiere su interacción en Windows Hello. El envío SMTP está simulado en JUnit: se comprueban los enlaces capturados y su consumo, sin enviar correo real a la universidad. La colección se ejecutó con Newman, el runner de colecciones Postman; no se ejecutó desde la interfaz gráfica de Postman.
 
 El timeout de producción se fija en 10 minutos en `application.properties`. `GET /api/auth/ping` devuelve el `maxInactiveInterval` real del contenedor; el contador superior se observó decrementando y reiniciándose con la interacción. La prueba de espera completa de 10 minutos y la comprobación biométrica física siguen formando parte del recorrido manual.
 
@@ -23,6 +24,7 @@ El timeout de producción se fija en 10 minutos en `application.properties`. `GE
 | Roles y notas | Estudiante no administra ni modifica notas; docente modifica únicamente las de su curso; rango 0–20 |
 | Docentes/cursos/matrículas | Alta, matrícula, permisos y restricciones referenciales |
 | Flujos de cuenta | Registro no permite acceso antes de verificar; token de un solo uso; recuperación revoca la sesión anterior; hash BCrypt |
+| Ficha existente | El registro crea la cuenta vinculada a la ficha administrativa, sin duplicar ni modificar sus datos |
 | CSRF/CORS | Escritura sin CSRF: 403; origen ajeno rechazado; origen permitido con credenciales |
 | WebAuthn inválido | Alta sin sesión y respuestas falsas rechazadas; desafío consumido no reutilizable |
 | WebAuthn firmado | Registro, firma válida, nueva sesión y contador correctos; repetición rechazada |

@@ -82,7 +82,17 @@ class IntegracionTest {
     assertEquals(401,n.ejecutar(get("/api/auth/me")).getResponse().getStatus());assertEquals(200,recuperar.login("nuevo@unmsm.edu.pe","ClaveRestablecida2026!").getResponse().getStatus());
     assertTrue(db.queryForObject("SELECT clave FROM usuarios WHERE correo='nuevo@unmsm.edu.pe'",String.class).startsWith("$2"));
   }
+  @Test void registroVinculaFichaExistenteSinDuplicarla() throws Exception {
+    var a=admin();assertEquals(201,a.enviar("POST","/api/estudiantes",estudiante("ficha@unmsm.edu.pe")).getResponse().getStatus());
+    var n=new Navegador();var datos=new HashMap<>(estudiante("ficha@unmsm.edu.pe"));datos.put("clave","EstudianteFicha2026!");datos.put("nombre","No cambia ficha");
+    assertEquals(200,n.enviar("POST","/api/auth/registro",datos).getResponse().getStatus());
+    assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM estudiantes WHERE correo='ficha@unmsm.edu.pe'",Integer.class));
+    assertEquals("Andrés Prueba",db.queryForObject("SELECT nombre FROM estudiantes WHERE correo='ficha@unmsm.edu.pe'",String.class));
+    String token=ultimoToken("verificar");assertEquals(200,n.enviar("POST","/api/auth/verificar",Map.of("token",token,"clave","EstudianteFicha2026!")).getResponse().getStatus());
+    assertEquals(200,n.login("ficha@unmsm.edu.pe","EstudianteFicha2026!").getResponse().getStatus());
+  }
   @Test void csrfYCors() throws Exception { var n=admin();assertEquals(403,n.ejecutar(post("/api/estudiantes").contentType("application/json").content(json.writeValueAsString(estudiante("csrf@unmsm.edu.pe")))).getResponse().getStatus());
+    assertEquals(403,n.ejecutar(post("/api/estudiantes").header("X-CSRF-TOKEN",n.csrf).contentType("application/json").content(json.writeValueAsString(estudiante("csrf@unmsm.edu.pe")))).getResponse().getStatus());
     mvc.perform(options("/api/estudiantes").header("Origin","https://ajeno.example").header("Access-Control-Request-Method","GET")).andExpect(status().isForbidden());
     mvc.perform(options("/api/estudiantes").header("Origin","http://localhost:5173").header("Access-Control-Request-Method","GET")).andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Credentials","true")); }
   @Test void webauthnExigeUsuarioVerificadoYDesafioNoReutilizable() throws Exception {
