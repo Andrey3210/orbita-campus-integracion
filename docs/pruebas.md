@@ -35,6 +35,7 @@ El timeout de producción se fija en 10 minutos en `application.properties`. `GE
 4. **JAR bloqueado en Windows:** un proceso de prueba mantenía abierto el archivo durante el empaquetado. Se detuvo ese proceso y Maven volvió a empaquetar correctamente.
 5. **Cookies y CSRF después del timeout:** cada mutación obtiene un token CSRF válido antes de enviarse; no se reintentan automáticamente operaciones de escritura.
 6. **Biometría real frente a simulación de interfaz:** no se acepta un booleano del cliente como prueba de identidad. WebAuthn verifica criptográficamente origen, RP ID, desafío, firma y verificación de usuario.
+7. **Dependencias opcionales en CI:** el lockfile generado con npm 11.6 no incluía dos paquetes opcionales que exigía npm 11.19 en Linux. Se regeneró desde una carpeta limpia con la versión del runner, conservando `npm ci` como instalación reproducible.
 
 ## Recorrido manual
 

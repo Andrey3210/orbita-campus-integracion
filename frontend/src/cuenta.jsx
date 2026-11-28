@@ -175,7 +175,7 @@ function FormularioAcceso({ modo, token, onSesion, mensaje, avisar, destino }) {
         <button className="primario" disabled={ocupado || !accesoDisponible}>{ocupado ? 'Procesando…'
           : ({ recuperar: 'Enviar enlace', reenviar: 'Enviar verificación', restablecer: 'Guardar contraseña' })[modo] ?? titulo}</button>
       </form>}
-    {modo === 'login' && <><button type="button" className="secundario biometrico" disabled={ocupado} onClick={biometrico}>Ingresar con biometría / Windows Hello</button><p className="ayuda-campo">Actívalo primero en tu cuenta. Máximo 6 intentos incorrectos; bloqueo por 10 minutos.</p></>}
+    {modo === 'login' && <><button type="button" className="secundario biometrico" disabled={ocupado || !accesoDisponible} onClick={biometrico}>Ingresar con biometría / Windows Hello</button><p className="ayuda-campo">Actívalo primero en tu cuenta. Máximo 6 intentos incorrectos; bloqueo por 10 minutos.</p></>}
     {(modo === 'login' || modo === 'verificar') && <nav className="opciones-acceso" aria-label="Opciones de cuenta">
       {modo === 'login' && <a className="enlace" href="#acceso/registro">Crear cuenta</a>}
       <a className="enlace" href="#acceso/reenviar">Reenviar verificación</a></nav>}
