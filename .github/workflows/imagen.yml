@@ -1,0 +1,31 @@
+name: Publicar contenedor API
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/imagen.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: imagen-api
+  cancel-in-progress: true
+jobs:
+  imagen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Construir imagen
+        run: >-
+          docker build
+          --label org.opencontainers.image.source=https://github.com/Andrey3210/orbita-campus-integracion
+          -t ghcr.io/andrey3210/orbita-campus-integracion:${{ github.sha }}
+          -t ghcr.io/andrey3210/orbita-campus-integracion:latest
+          backend
+      - name: Publicar imagen
+        run: docker push --all-tags ghcr.io/andrey3210/orbita-campus-integracion
