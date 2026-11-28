@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-11-28",
+  "entorno": "Local aislado, Java 17, PostgreSQL 18 y Chrome",
+  "junit": {"pruebas": 11, "fallos": 0, "errores": 0, "omitidas": 0},
+  "node_test": {"pruebas": 3, "fallos": 0},
+  "newman": {"version": "6.2.1", "solicitudes": 17, "aserciones": 12, "fallos": 0},
+  "inactividad_http_real": {"timeout_configurado_segundos": 600, "espera_sin_solicitudes_segundos": 605, "respuesta_final": 401, "resultado": "correcto"},
+  "api_railway_https": {"sesion_unica": "verificada", "cookies_seguras": "verificadas", "crud": "verificado y datos de prueba eliminados"},
+  "web_authn": {"firma_ec_real_en_software": "verificada", "hardware_personal": "pendiente de interacción del usuario"},
+  "smtp": "simulado en pruebas; no se enviaron correos reales",
+  "classroom": "no entregado"
+}
