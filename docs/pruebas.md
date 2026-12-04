@@ -76,5 +76,3 @@ JOIN cursos c ON c.id=m.curso_id JOIN estudiantes e ON e.id=m.estudiante_id;
 ## Entrega y despliegue
 
 Para comprobar la publicación del sistema se deben revisar las ejecuciones de GitHub Actions y la dirección de la aplicación. Además de cargar la pantalla de acceso, es necesario comprobar la comunicación con el backend, PostgreSQL y el servicio de correo.
-
-En el registro original de estas pruebas no se había realizado la entrega en Classroom.
