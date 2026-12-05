@@ -1,5 +1,7 @@
 # Órbita Campus · Integración académica
 
+Para el Proyecto Final de gestión de solicitudes universitarias, consulta [Órbita Campus y sus documentos de entrega](https://github.com/Andrey3210/orbita-campus/blob/main/docs/entrega-final.md).
+
 Este proyecto corresponde a la actividad **8.2 — Integración Frontend y Backend** del curso Taller de Construcción de Software Web. En una misma aplicación se desarrollaron las tres prácticas: gestión de estudiantes, manejo de estado en React y autenticación de usuarios.
 
 Se tomó como base el proyecto [Andrey3210/orbita-campus](https://github.com/Andrey3210/orbita-campus), commit `a78a22e15b0f3048a64e50da4418fe9360cc6f2e`. Se conservaron las pantallas de acceso, las funciones de cuenta, los estilos, las transiciones y las imágenes. Para cumplir con la actividad, se reemplazó MySQL por PostgreSQL y JWT por sesiones HTTP. También se incorporó la gestión de estudiantes, docentes, cursos, matrículas y notas.
