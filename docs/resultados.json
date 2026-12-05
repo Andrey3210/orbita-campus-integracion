@@ -8,5 +8,5 @@
   "api_railway_https": {"sesion_unica": "verificada", "cookies_seguras": "verificadas", "crud": "verificado y datos de prueba eliminados"},
   "web_authn": {"firma_ec_real_en_software": "verificada", "hardware_personal": "pendiente de interacción del usuario"},
   "smtp": "simulado en pruebas; no se enviaron correos reales",
-  "classroom": "no entregado"
+  "classroom": "entregado"
 }
