@@ -48,7 +48,7 @@ function Aplicacion() {
   const items=[['inicio','Inicio'],...(admin?[['estudiantes','Estudiantes'],['docentes','Docentes'],['cursos','Cursos']]:[]),['academico','Mis cursos'],['cuenta','Mi cuenta']];
   const restringido=['estudiantes','docentes','cursos'].includes(ruta)&&!admin;
   return <><a className="salto" href="#contenido">Ir al contenido</a><aside className="navegacion"><Marca/><nav aria-label="Navegación principal">{items.map(([id,texto])=><a key={id} href={'#'+id} aria-current={ruta===id?'page':undefined}>{texto}</a>)}</nav><small>Grupo 7 · UNMSM<br/>Gestión académica</small></aside>
-    <div className="espacio"><header className="cabecera"><Cronometro correo={sesion.perfil.correo} onSalir={salir}/><span className="modo">{roles[sesion.perfil.rol]}</span><button className="secundario" onClick={()=>salir()}>Cerrar sesión</button></header><main id="contenido">
+    <div className="espacio"><header className="cabecera"><span className="modo">{roles[sesion.perfil.rol]}</span><button className="secundario" onClick={()=>salir()}>Cerrar sesión</button><Cronometro correo={sesion.perfil.correo} onSalir={salir}/></header><main id="contenido">
     {mensaje&&<p className="aviso" role="status">{mensaje}<button className="cerrar-aviso" aria-label="Cerrar aviso" onClick={()=>setMensaje('')}>×</button></p>}
     {restringido?<section className="panel"><h1>Acceso no autorizado</h1><p>Solo administración puede gestionar estos registros.</p><a href="#inicio">Volver al inicio</a></section>
       :ruta==='estudiantes'?<Gestor key="estudiantes" tipo="estudiantes"/>
