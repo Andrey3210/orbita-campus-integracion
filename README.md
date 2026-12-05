@@ -4,6 +4,14 @@ Este proyecto corresponde a la actividad **8.2 — Integración Frontend y Backe
 
 Se tomó como base el proyecto [Andrey3210/orbita-campus](https://github.com/Andrey3210/orbita-campus), commit `a78a22e15b0f3048a64e50da4418fe9360cc6f2e`. Se conservaron las pantallas de acceso, las funciones de cuenta, los estilos, las transiciones y las imágenes. Para cumplir con la actividad, se reemplazó MySQL por PostgreSQL y JWT por sesiones HTTP. También se incorporó la gestión de estudiantes, docentes, cursos, matrículas y notas.
 
+## Últimos avances
+
+- Se documentó el despliegue de la API en Railway, la publicación del frontend en GitHub Pages y la configuración de Brevo para el correo.
+- Las evidencias del 28 de noviembre registran 11 pruebas de integración de Java, 3 de React y 12 comprobaciones de Newman sin fallos. También quedó registrada la expiración real de sesión tras diez minutos de inactividad. La prueba con hardware personal de Windows Hello sigue pendiente.
+- El PR #1 revisó la redacción de este README, el contrato de la API, las respuestas de evaluación y el plan de pruebas. Sus ediciones ya están incorporadas en esta rama.
+
+[Registro de uso de IA](docs/registro-ia.md)
+
 ## Funcionalidades
 
 - Registro e inicio de sesión con correo institucional, confirmación de correo y recuperación o cambio de contraseña.
